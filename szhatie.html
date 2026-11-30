@@ -272,5 +272,221 @@ body.has-tool .hotbar{bottom:calc(var(--dock) + 104px + env(safe-area-inset-bott
 </div>
 <nav class="dock" id="dock" aria-label="Разделы"><a href="index.html" class="active">Сайты</a><a href="google-ads.html">Google Ads</a><a href="olx.html">OLX</a></nav>
 <script src="assets/app.js" defer></script>
+<script>
+'use strict';
+/* w, h, режим, формат, качество */
+var P=[
+ ['Сайт',[
+  ['port','Карточка портфолио или каталога',640,400,'cover','jpg',76],
+  ['gal','Галерея работ',1000,750,'cover','jpg',78],
+  ['ba','Фото «до и после»',800,600,'cover','jpg',78],
+  ['hero','Фон первого экрана',1600,900,'cover','jpg',74],
+  ['heroM','Фон первого экрана для телефона',900,1400,'cover','jpg',74],
+  ['slide','Широкий баннер-слайдер',1920,700,'cover','jpg',74],
+  ['og','Превью ссылки в мессенджерах',1200,630,'cover','jpg',78]]],
+ ['Товары',[
+  ['prod','Товар в каталоге',800,800,'cover','jpg',78],
+  ['prodBig','Товар крупным планом',1200,1200,'cover','jpg',80],
+  ['olx','Фото для объявления на OLX',1200,900,'cover','jpg',80]]],
+ ['Люди и отзывы',[
+  ['ava','Аватар, фото мастера',400,400,'cover','jpg',80],
+  ['emp','Сотрудник для «о компании»',600,750,'cover','jpg',78],
+  ['rev','Скриншот отзыва',600,800,'cover','jpg',78]]],
+ ['Соцсети',[
+  ['ig','Пост в Instagram',1080,1080,'cover','jpg',80],
+  ['story','Сторис, статус в WhatsApp',1080,1920,'cover','jpg',80],
+  ['tg','Аватар канала в Telegram',512,512,'cover','jpg',82],
+  ['gbp','Фото для Google Профиля',1200,900,'cover','jpg',80]]],
+ ['Документы и логотипы',[
+  ['doc','Сертификат, лицензия, документ',1000,1400,'fit','jpg',86],
+  ['scr','Скриншот прайса или переписки',1200,1200,'fit','jpg',88],
+  ['logo','Логотип с прозрачным фоном',512,512,'fit','png',92],
+  ['fav','Иконка сайта',180,180,'fit','png',92]]],
+ ['Другое',[
+  ['own','Свой размер',640,400,'cover','jpg',76]]]
+];
+var MAP={}, cur=null, items=[];
+
+var sel=document.getElementById('preset');
+P.forEach(function(g){
+  var og=document.createElement('optgroup'); og.label=g[0];
+  g[1].forEach(function(p){
+    MAP[p[0]]={id:p[0],n:p[1],w:p[2],h:p[3],mode:p[4],fmt:p[5],q:p[6]};
+    var o=document.createElement('option'); o.value=p[0];
+    o.textContent=p[1]+(p[0]==='own'?'':'  —  '+p[2]+'×'+p[3]);
+    og.appendChild(o);
+  });
+  sel.appendChild(og);
+});
+
+var q=document.getElementById('q'), qv=document.getElementById('qv');
+var cw=document.getElementById('cw'), ch=document.getElementById('ch');
+function setMode(v){ (document.querySelector('input[name=mode][value="'+v+'"]')||{}).checked=true }
+function getMode(){ return (document.querySelector('input[name=mode]:checked')||{}).value||'cover' }
+function setFmt(v){ (document.querySelector('input[name=fmt][value="'+v+'"]')||{}).checked=true }
+function getFmt(){ return (document.querySelector('input[name=fmt]:checked')||{}).value||'jpg' }
+
+function apply(id){
+  cur=MAP[id];
+  document.getElementById('customRow').style.display = id==='own'?'flex':'none';
+  if(id!=='own'){ cw.value=cur.w; ch.value=cur.h; }
+  q.value=cur.q; qv.textContent=cur.q;
+  setMode(cur.mode); setFmt(cur.fmt);
+  spec();
+}
+function target(){
+  return {w:Math.max(16,+cw.value||640), h:Math.max(16,+ch.value||400)};
+}
+function spec(){
+  var t=target();
+  document.getElementById('spec').innerHTML=
+    '<span class="tag">'+t.w+' × '+t.h+'</span>'+
+    '<span class="tag">'+(getMode()==='cover'?'обрезка по центру':'вписать целиком')+'</span>'+
+    '<span class="tag">'+getFmt().toUpperCase()+(document.getElementById('webp').checked?' + webp':'')+'</span>'+
+    '<span class="tag">качество '+q.value+'</span>';
+}
+sel.onchange=function(){apply(sel.value)};
+q.oninput=function(){qv.textContent=q.value;spec()};
+[cw,ch].forEach(function(el){el.oninput=spec});
+document.querySelectorAll('input[name=mode],input[name=fmt],#webp').forEach(function(el){el.onchange=spec});
+apply('port');
+
+function kb(n){return n<1024?n+' Б':(n/1024)<1024?Math.round(n/1024)+' КБ':(n/1048576).toFixed(1)+' МБ'}
+
+function draw(img,tw,th,mode,transparent){
+  var c=document.createElement('canvas'), x;
+  if(mode==='fit'){
+    var r=Math.min(tw/img.width, th/img.height, 1);
+    c.width=Math.max(1,Math.round(img.width*r)); c.height=Math.max(1,Math.round(img.height*r));
+    x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+    if(!transparent){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+    x.drawImage(img,0,0,c.width,c.height);
+  }else{
+    var k=Math.max(tw/img.width, th/img.height);
+    var sw=Math.round(img.width*k), sh=Math.round(img.height*k);
+    c.width=tw; c.height=th;
+    x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+    if(!transparent){x.fillStyle='#fff';x.fillRect(0,0,tw,th)}
+    x.drawImage(img, Math.round((sw-tw)/-2), Math.round((sh-th)/-2), sw, sh);
+  }
+  return c;
+}
+function toBlob(c,type,quality){
+  return new Promise(function(res){c.toBlob(function(b){res(b)},type,quality)});
+}
+function readImg(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){URL.revokeObjectURL(url);res(img)};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('не читается'))};
+    img.src=url;
+  });
+}
+
+var bar=document.getElementById('bar'), barI=bar.querySelector('i'), errBox=document.getElementById('err');
+
+async function handle(files){
+  errBox.textContent='';
+  var list=[].slice.call(files).filter(function(f){return /^image\//.test(f.type)});
+  if(!list.length){errBox.innerHTML='<div class="err">Это не изображения.</div>';return}
+  var t=target(), mode=getMode(), fmt=getFmt(), quality=+q.value/100;
+  var wantWebp=document.getElementById('webp').checked;
+  var prefix=document.getElementById('prefix').value.trim();
+  var doNum=document.getElementById('num').checked;
+  var mime = fmt==='png' ? 'image/png' : 'image/jpeg';
+  var ext  = fmt==='png' ? '.png' : '.jpg';
+  bar.classList.add('on');
+  for(var i=0;i<list.length;i++){
+    var f=list[i];
+    barI.style.width=Math.round((i/list.length)*100)+'%';
+    try{
+      var img=await readImg(f);
+      var c=draw(img,t.w,t.h,mode,fmt==='png');
+      var main=await toBlob(c,mime,fmt==='png'?undefined:quality);
+      var wb=wantWebp?await toBlob(c,'image/webp',Math.max(.5,quality-.02)):null;
+      var base=f.name.replace(/\.[^.]+$/,'');
+      if(prefix||doNum){
+        var idx=items.length+1;
+        base=(prefix||'')+(doNum?String(idx).padStart(2,'0'):base);
+      }
+      items.push({base:base, ext:ext, main:main, webp:wb, old:f.size,
+                  dim:c.width+'×'+c.height, thumb:c.toDataURL('image/jpeg',.5)});
+    }catch(e){
+      errBox.innerHTML+='<div class="err">'+f.name+' — не удалось обработать</div>';
+    }
+  }
+  barI.style.width='100%';
+  setTimeout(function(){bar.classList.remove('on');barI.style.width='0'},400);
+  render();
+}
+
+function render(){
+  var tb=document.querySelector('#res tbody'); tb.innerHTML='';
+  var oldT=0,newT=0,webpT=0;
+  items.forEach(function(it){
+    oldT+=it.old; newT+=it.main.size; if(it.webp)webpT+=it.webp.size;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><img class="thumb" src="'+it.thumb+'" alt="Загруженное фото"></td>'+
+      '<td class="name">'+it.base+it.ext+'</td>'+
+      '<td style="color:var(--text3)">'+it.dim+'</td>'+
+      '<td class="old">'+kb(it.old)+'</td>'+
+      '<td class="new">'+kb(it.main.size)+'</td>'+
+      '<td>'+(it.webp?kb(it.webp.size):'—')+'</td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('resBlock').style.display=items.length?'block':'none';
+  document.getElementById('total').style.display=items.length?'block':'none';
+  var saved=oldT?Math.round((1-newT/oldT)*100):0;
+  document.getElementById('stat').innerHTML=
+    '<b>'+items.length+'</b> '+fw(items.length)+', было '+kb(oldT)+' → стало <b>'+kb(newT)+'</b>'+
+    (webpT?' (webp '+kb(webpT)+')':'')+', минус '+saved+'%';
+}
+
+function fw(n){var a=n%10,b=n%100;
+  if(a===1&&b!==11)return 'файл';
+  if(a>=2&&a<=4&&(b<10||b>20))return 'файла';
+  return 'файлов'}
+
+var drop=document.getElementById('drop'), fileInput=document.getElementById('file');
+drop.onclick=function(){fileInput.click()};
+fileInput.onchange=function(){handle(fileInput.files);fileInput.value=''};
+['dragenter','dragover'].forEach(function(e){
+  drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){
+  drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(ev){handle(ev.dataTransfer.files)});
+document.getElementById('clear').onclick=function(){items=[];render();errBox.textContent=''};
+
+function save(blob,name){
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+document.getElementById('dl').onclick=async function(){
+  if(!items.length)return;
+  var btn=this; btn.disabled=true; btn.textContent='Собираю…';
+  try{
+    if(typeof JSZip==='undefined'){
+      errBox.innerHTML='<div class="err">Архиватор не загрузился — сохраняю файлы по одному.</div>';
+      items.forEach(function(it){
+        save(it.main,it.base+it.ext);
+        if(it.webp)save(it.webp,it.base+'.webp');
+      });
+    }else{
+      var z=new JSZip();
+      items.forEach(function(it){
+        z.file(it.base+it.ext,it.main);
+        if(it.webp)z.file(it.base+'.webp',it.webp);
+      });
+      var blob=await z.generateAsync({type:'blob'});
+      save(blob,'foto-szhatye.zip');
+    }
+  }catch(e){
+    errBox.innerHTML='<div class="err">Не удалось собрать архив: '+e.message+'</div>';
+  }
+  btn.disabled=false; btn.textContent='Скачать архивом';
+};
+</script>
 </body>
 </html>

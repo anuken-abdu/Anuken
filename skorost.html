@@ -253,5 +253,169 @@ padding:8px 6px;border-bottom:1px solid var(--border);font-weight:700}
 </div>
 <nav class="dock" id="dock" aria-label="Разделы"><a href="index.html" class="active">Сайты</a><a href="google-ads.html">Google Ads</a><a href="olx.html">OLX</a></nav>
 <script src="assets/app.js" defer></script>
+<script>
+'use strict';
+/* ── Ключ API (необязательно) ─────────────────────────────────────
+   Без ключа сервис работает, но при частых проверках Google может
+   временно отказать. Бесплатный ключ берётся здесь:
+   https://developers.google.com/speed/docs/insights/v5/get-started
+   Полученный ключ впишите в кавычки ниже.
+------------------------------------------------------------------ */
+var PSI_KEY='AIzaSyDsZb0xkb1Rn37OYCowZQJtW7DSoFBiaQk';
+var WA='77074534518';
+var strategy='mobile', busy=false, last=null;
+
+var $=function(id){return document.getElementById(id)};
+var seg=$('seg');
+seg.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-s]'); if(!b)return;
+  strategy=b.dataset.s;
+  [].forEach.call(seg.children,function(c){c.classList.toggle('on',c===b)});
+});
+
+function norm(v){
+  v=(v||'').trim();
+  if(!v)return '';
+  if(!/^https?:\/\//i.test(v))v='https://'+v;
+  try{ var u=new URL(v); if(!u.hostname||u.hostname.indexOf('.')<0)return ''; return u.href }
+  catch(e){ return '' }
+}
+function mb(b){
+  if(b==null)return '—';
+  return b<1024?b+' Б':b<1048576?Math.round(b/1024)+' КБ':(b/1048576).toFixed(1)+' МБ';
+}
+function sec(ms){ return ms==null?'—':(ms/1000).toFixed(1).replace('.',',')+' с' }
+function shortUrl(u){
+  try{ var x=new URL(u); var p=x.pathname.split('/').pop()||x.hostname; return decodeURIComponent(p).slice(0,42) }
+  catch(e){ return String(u).slice(0,42) }
+}
+
+var timer=null;
+function startLoad(){
+  $('load').classList.add('on'); $('out').style.display='none'; $('err').innerHTML='';
+  var t=0, msgs=['Обычно это 20–40 секунд. Не закрывайте страницу.',
+                 'Google открывает сайт и замеряет время до первой картинки…',
+                 'Считает вес страницы и находит тяжёлые файлы…',
+                 'Почти готово, собираем отчёт…'];
+  timer=setInterval(function(){ t++; $('loadTxt').textContent=msgs[Math.min(t,msgs.length-1)] },9000);
+}
+function stopLoad(){ $('load').classList.remove('on'); clearInterval(timer) }
+
+async function run(){
+  if(busy)return;
+  var u=norm($('url').value);
+  if(!u){ $('err').innerHTML='<div class="err">Проверьте адрес — нужно что-то вроде example.kz</div>'; return }
+  busy=true; $('go').disabled=true; startLoad();
+  var api='https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url='+encodeURIComponent(u)+
+          '&strategy='+strategy+'&category=performance'+(PSI_KEY?'&key='+PSI_KEY:'');
+  try{
+    var r=await fetch(api);
+    var d=await r.json();
+    if(d.error){
+      var m=d.error.message||'';
+      if(/quota|rate|429/i.test(m)) throw new Error('Google временно ограничил проверки. Подождите минуту и попробуйте снова.');
+      if(/Unable to (process|fetch)|FAILED_DOCUMENT_REQUEST|DNS/i.test(m)) throw new Error('Не удалось открыть сайт. Проверьте адрес — возможно, сайт недоступен или закрыт паролем.');
+      throw new Error(m.slice(0,180));
+    }
+    if(!d.lighthouseResult) throw new Error('Google не вернул результат. Попробуйте ещё раз.');
+    show(d,u);
+  }catch(e){
+    var m=e&&e.message||'';
+    if(/Failed to fetch|NetworkError|Load failed|TypeError/i.test(m))
+      m='Не удалось связаться с сервисом Google. Проверьте интернет и попробуйте ещё раз через минуту.';
+    else if(/API key|keyInvalid|not authorized|PERMISSION_DENIED|403/i.test(m))
+      m='Сервис проверки временно недоступен. Попробуйте позже или напишите мне в WhatsApp — проверю ваш сайт сам.';
+    $('err').innerHTML='<div class="err">'+(m||'Не удалось выполнить проверку. Попробуйте ещё раз через минуту.')+'</div>';
+  }
+  stopLoad(); busy=false; $('go').disabled=false;
+}
+
+function show(d,u){
+  var L=d.lighthouseResult, A=L.audits||{};
+  var score=Math.round(((L.categories&&L.categories.performance&&L.categories.performance.score)||0)*100);
+  var lcp=A['largest-contentful-paint']&&A['largest-contentful-paint'].numericValue;
+  var fcp=A['first-contentful-paint']&&A['first-contentful-paint'].numericValue;
+  var cls=A['cumulative-layout-shift']&&A['cumulative-layout-shift'].numericValue;
+  var total=A['total-byte-weight']&&A['total-byte-weight'].numericValue;
+
+  var imgBytes=null, imgCount=0;
+  var rs=A['resource-summary']&&A['resource-summary'].details&&A['resource-summary'].details.items;
+  if(rs)rs.forEach(function(i){ if(i.resourceType==='image'){imgBytes=i.transferSize;imgCount=i.requestCount} });
+
+  var save=0;
+  ['modern-image-formats','uses-optimized-images','uses-responsive-images'].forEach(function(k){
+    var a=A[k]; if(a&&a.details&&a.details.overallSavingsBytes) save+=a.details.overallSavingsBytes;
+  });
+
+  // круг
+  var arc=$('arc'), col = score>=90?'#7ED9A0':score>=50?'#E8C46B':'#E8846B';
+  arc.setAttribute('stroke',col);
+  arc.setAttribute('stroke-dashoffset', String(239 - 239*score/100));
+  $('scoreN').textContent=score;
+  $('scoreL').textContent = score>=90?'Хорошо':score>=50?'Средне':'Плохо';
+  $('scoreD').textContent = score>=90?'Сайт открывается быстро, менять почти нечего.'
+    : score>=50?'Сайт заметно тормозит на мобильном интернете.'
+    : 'Сайт грузится долго — большая часть посетителей уходит, не дождавшись.';
+
+  // показатели
+  function cls_(v,a,b){ return v==null?'':v<=a?'':v<=b?' w':' e' }
+  $('mets').innerHTML=
+   '<div class="met'+cls_(lcp,2500,4000)+'"><b>'+sec(lcp)+'</b><span>пока появится главная картинка</span></div>'+
+   '<div class="met'+cls_(fcp,1800,3000)+'"><b>'+sec(fcp)+'</b><span>пока появится первый текст</span></div>'+
+   '<div class="met'+cls_(total,1600000,3000000)+'"><b>'+mb(total)+'</b><span>весит страница целиком</span></div>'+
+   '<div class="met'+cls_(imgBytes,800000,2000000)+'"><b>'+mb(imgBytes)+'</b><span>из них картинки'+(imgCount?' ('+imgCount+' шт.)':'')+'</span></div>';
+
+  // вердикт
+  var v=$('verdict'); v.className='verdict '+(score>=90?'good':score>=50?'mid':'bad');
+  var head, text;
+  if(score>=90){
+    head='Сайт быстрый';
+    text='Оценка '+score+' из 100. Страница весит '+mb(total)+', главная картинка появляется через '+sec(lcp)+'. Здесь всё в порядке — если и улучшать, то не со скорости.';
+  }else{
+    head = score>=50 ? 'Сайт можно ускорить примерно вдвое' : 'Сайт грузится слишком долго';
+    text='Оценка '+score+' из 100. Страница весит '+mb(total)+
+      (imgBytes?', из них '+mb(imgBytes)+' — картинки':'')+
+      '. Главная картинка появляется через '+sec(lcp)+', а человек с мобильного интернета ждёт максимум 3 секунды.'+
+      (save>200000?' Только на сжатии фотографий можно убрать '+mb(save)+'.':'');
+  }
+  v.innerHTML='<h3>'+head+'</h3><p>'+text+'</p>';
+
+  // тяжёлые файлы
+  var items=(A['total-byte-weight']&&A['total-byte-weight'].details&&A['total-byte-weight'].details.items)||[];
+  var tb=$('heavy'); tb.innerHTML='';
+  items.slice(0,7).forEach(function(i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="f">'+shortUrl(i.url)+'</td><td class="wt">'+mb(i.totalBytes)+'</td>';
+    tb.appendChild(tr);
+  });
+  $('heavyBlock').style.display=items.length?'block':'none';
+
+  // советы
+  var tips=[];
+  if(imgBytes>600000) tips.push('Сжать фотографии — это почти всегда главная причина. Обычно вес падает в 10–50 раз, и ничего переделывать не нужно.');
+  if(save>200000) tips.push('Перевести картинки в формат WebP — он весит в три-пять раз меньше при том же качестве.');
+  if(lcp>4000) tips.push('Загружать фон первого экрана в приоритете, а остальные картинки — по мере прокрутки.');
+  if(cls>0.1) tips.push('Задать картинкам размеры в коде, чтобы страница не прыгала во время загрузки.');
+  if(total>3000000) tips.push('Убрать лишние подключённые шрифты и скрипты — на конструкторах их обычно десятки.');
+  if(!tips.length) tips.push('Ничего срочного. Можно заняться содержимым сайта и рекламой.');
+  $('advice').innerHTML=tips.map(function(t){return '• '+t}).join('<br>');
+
+  var msg='Здравствуйте! Проверил сайт '+u+' через ваш инструмент. Оценка '+score+
+          ' из 100, страница весит '+mb(total)+', главная картинка появляется через '+sec(lcp)+
+          '. Что можно сделать?';
+  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+
+  last=u;
+  $('out').style.display='block';
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('go').onclick=run;
+$('url').addEventListener('keydown',function(e){ if(e.key==='Enter')run() });
+$('again').onclick=function(){
+  $('out').style.display='none'; $('url').value=''; $('url').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+</script>
 </body>
 </html>
