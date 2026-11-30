@@ -24,6 +24,13 @@ ul{list-style:none}
 
 .container{max-width:1160px;margin:0 auto;padding:0 16px}
 @media(min-width:768px){.container{padding:0 28px}}
+/* шире на больших экранах */
+@media(min-width:1280px){.container{max-width:1340px;padding:0 36px}}
+@media(min-width:1600px){.container{max-width:1580px;padding:0 44px}}
+@media(min-width:1280px){.hero-grid{grid-template-columns:1fr 430px;gap:64px}}
+@media(min-width:1280px){.hero-text{max-width:660px}}
+@media(min-width:1280px){.g2{gap:20px}}
+
 
 /* фон */
 .bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -613,45 +620,12 @@ font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
 .bmet-i b span{font:inherit;color:inherit;display:inline;margin:0}
 .bmet-i>span{display:block;font-size:10.5px;color:var(--text2);margin-top:5px;line-height:1.35}
 
-.bx{max-width:720px;margin:44px auto 0;border:1px solid var(--border);background:var(--bg2);padding:20px 16px}
-@media(min-width:720px){.bx{padding:26px 26px 22px}}
-.bx-top{text-align:center;margin-bottom:18px}
-.bx-t{font-size:18px;font-weight:800;color:#fff;line-height:1.25}
-@media(min-width:720px){.bx-t{font-size:21px}}
-.bx-s{font-size:12.5px;color:var(--text2);margin-top:7px;line-height:1.5}
-.bx-types{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);
-border:1px solid var(--border)}
-@media(min-width:760px){.bx-types{grid-template-columns:repeat(5,1fr)}}
-.bx-types button{background:var(--bg);padding:12px 9px;text-align:left;font-size:12.5px;
-font-weight:700;color:var(--text2);transition:background .2s,color .2s}
-.bx-types button span{display:block;font-size:10px;font-weight:400;color:var(--text3);margin-top:3px}
-.bx-types button:hover{background:rgba(255,255,255,.04);color:#fff}
-.bx-types button.on{background:rgba(207,163,132,.11);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
-.bx-types button.on span{color:var(--accent2)}
-.bx-lbl{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-color:var(--text3);margin:18px 0 9px}
-.bx-extra{display:grid;grid-template-columns:1fr;gap:7px}
-@media(min-width:560px){.bx-extra{grid-template-columns:1fr 1fr;gap:8px}}
-.bx-chk{display:flex;align-items:center;gap:9px;cursor:pointer;padding:9px 10px;
-border:1px solid var(--border);background:var(--bg);transition:border-color .2s,background .2s}
-.bx-chk:hover{border-color:rgba(255,255,255,.26)}
-.bx-chk input{position:absolute;opacity:0;width:0;height:0}
-.bx-box{width:17px;height:17px;flex:0 0 17px;border:1px solid rgba(255,255,255,.26);
-display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
-.bx-box i{font-size:9px;color:#101418;opacity:0;transition:opacity .15s}
-.bx-chk input:checked+.bx-box{background:var(--accent);border-color:var(--accent)}
-.bx-chk input:checked+.bx-box i{opacity:1}
-.bx-chk input:focus-visible+.bx-box{outline:2px solid var(--accent);outline-offset:2px}
-.bx-txt{font-size:12.5px;color:var(--text2);line-height:1.35}
-.bx-chk input:checked~.bx-txt{color:#fff}
-.bx-res{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);
-border:1px solid var(--border);margin-top:18px}
-@media(min-width:560px){.bx-res{grid-template-columns:repeat(3,1fr)}}
-.bx-cell{background:var(--bg);padding:13px}
-.bx-cell span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.12em;
-text-transform:uppercase;color:var(--text3)}
-.bx-cell b{display:block;font-size:16px;font-weight:800;color:var(--accent2);margin-top:5px}
-.bx-base{display:grid;grid-template-columns:1fr;gap:6px;margin:16px 0 18px}
-@media(min-width:560px){.bx-base{grid-template-columns:1fr 1fr;gap:7px 18px}}
-.bx-base li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--text2);line-height:1.45}
-.bx-base li i{color:var(--accent);font-size:10px;margin-top:4px;flex:0 0 auto}
+
+/* главные разделы в шапке */
+.hdr-nav>a.hdr-sec{display:none}
+@media(min-width:1240px){.hdr-nav>a.hdr-sec{display:inline-flex}}
+.hdr-nav>a.hdr-sec.on{color:#fff;box-shadow:inset 0 -2px 0 var(--accent)}
+@media(min-width:1240px){.hdr-nav>a.hdr-sec+a:not(.hdr-sec){margin-left:10px;padding-left:16px;border-left:1px solid var(--border)}}
+
+/* много карточек — три в ряд на широком экране */
+@media(min-width:1400px){.g2.w3{grid-template-columns:repeat(3,1fr)}}

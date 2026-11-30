@@ -21,4 +21,10 @@
 <url><loc>https://anuken.kz/o-mne.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://anuken.kz/otzyvy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://anuken.kz/uslugi/crm-sistema.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://anuken.kz/en/index.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://anuken.kz/en/google-ads.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://anuken.kz/en/olx.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://anuken.kz/en/portfolio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://anuken.kz/en/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://anuken.kz/en/reviews.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
