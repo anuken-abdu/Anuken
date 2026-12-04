@@ -629,3 +629,6 @@ font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
 
 /* много карточек — три в ряд на широком экране */
 @media(min-width:1400px){.g2.w3{grid-template-columns:repeat(3,1fr)}}
+
+/* скрытый элемент должен быть скрыт, даже если это кнопка */
+[hidden]{display:none!important}

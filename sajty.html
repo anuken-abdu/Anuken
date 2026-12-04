@@ -23,6 +23,12 @@
 <meta name="twitter:description" content="Разработка сайтов под ключ: свой дизайн, быстрая загрузка, кнопки WhatsApp. Работа по всему Казахстану.">
 <meta name="twitter:image" content="https://www.anuken.kz/images/og/sajty.jpg">
 <link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anuken">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
 <meta http-equiv="refresh" content="0; url=index.html">
 <script>location.replace("index.html");</script>
 <style>body{margin:0;background:#13303D;color:#fff;font-family:system-ui,sans-serif;
@@ -31,5 +37,10 @@ a{color:#CFA384}</style>
 </head>
 <body>
 <p>Открываю раздел… <a href="index.html">Перейти вручную</a></p>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+}
+</script>
 </body>
 </html>

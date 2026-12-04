@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Anuken — сайты, Google Ads, OLX",
+  "short_name": "Anuken",
+  "description": "Разработка сайтов, настройка рекламы в Google и продвижение объявлений на OLX по всему Казахстану. Плюс бесплатные инструменты: сжатие фотографий и проверка скорости сайта.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/index.html?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#13303D",
+  "theme_color": "#13303D",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/images/app/shot-mobile.jpg", "sizes": "390x844", "type": "image/jpeg", "form_factor": "narrow", "label": "Главная страница" },
+    { "src": "/images/app/shot-desktop.jpg", "sizes": "1280x720", "type": "image/jpeg", "form_factor": "wide", "label": "Главная страница" }
+  ],
+  "shortcuts": [
+    { "name": "Реклама в Google", "short_name": "Google Ads", "url": "/google-ads.html?src=app",
+      "icons": [{ "src": "/images/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Продвижение на OLX", "short_name": "OLX", "url": "/olx.html?src=app",
+      "icons": [{ "src": "/images/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Сжатие фотографий", "short_name": "Сжатие фото", "url": "/szhatie.html?src=app",
+      "icons": [{ "src": "/images/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Проверка скорости сайта", "short_name": "Скорость", "url": "/skorost.html?src=app",
+      "icons": [{ "src": "/images/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

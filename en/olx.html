@@ -20,8 +20,12 @@
 <meta property="og:image" content="https://anuken.kz/images/og-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="../images/favicon.png">
-
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anuken">
+<link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap">
@@ -52,7 +56,7 @@ function gtag_report_conversion(url,type){
 <div class="bgfx"><div class="b b1"></div><div class="b b2"></div><div class="gridbg"></div></div>
 <header class="hdr" id="hdr"><div class="container"><div class="hdr-row">
 <a href="index.html" class="brand" style="font-weight:800;letter-spacing:.16em;font-size:14px;color:#fff">ANUKEN</a>
-<nav class="hdr-nav"><a class="hdr-sec" href="index.html">Websites</a><a class="hdr-sec" href="google-ads.html">Google Ads</a><a class="hdr-sec on" href="olx.html">OLX</a><a href="portfolio.html">Portfolio</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a></nav>
+<nav class="hdr-nav"><a class="hdr-sec" href="index.html">Websites</a><a class="hdr-sec" href="google-ads.html">Google Ads</a><a class="hdr-sec on" href="olx.html">OLX</a><a href="portfolio.html">Portfolio</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="app.html">App</a><a href="index.html#faq">FAQ</a></nav>
 <div class="hdr-right">
 <div class="langsw"><a href="../index.html">РУС</a><a href="index.html" class="on">ENG</a></div>
 <a href="https://wa.me/77074534518" onclick="return gtag_report_conversion(this.href);" class="btn btn-accent btn-sm hdr-cta" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
@@ -66,7 +70,7 @@ function gtag_report_conversion(url,type){
     <div class="mm-lbl">Sections</div>
     <div class="mm-tiles"><a href="index.html" class="mm-tile"><i class="fas fa-desktop"></i><span>Websites</span></a><a href="google-ads.html" class="mm-tile"><i class="fab fa-google"></i><span>Google Ads</span></a><a href="olx.html" class="mm-tile"><i class="fas fa-bullhorn"></i><span>OLX</span></a></div>
     <div class="mm-lbl">Pages</div>
-    <nav class="mm-list"><a href="portfolio.html">Portfolio</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a></nav>
+    <nav class="mm-list"><a href="portfolio.html">Portfolio</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="app.html">App</a><a href="index.html#faq">FAQ</a></nav>
     <div class="mm-lbl">Services</div>
     <nav class="mm-list"><a href="index.html#services">One-page site (landing)</a><a href="index.html#services">Site of 3–7 pages</a><a href="index.html#services">Large site, 10+ pages</a><a href="index.html#services">Online store</a><a href="index.html#services">CRM system for your trade</a><a href="index.html#services">Design and analytics</a><a href="index.html#services">Fixing an existing site</a></nav>
   </div>
@@ -148,7 +152,7 @@ function gtag_report_conversion(url,type){
 <div class="footer-social">
 <a href="https://wa.me/77074534518" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 <a href="https://t.me/Anukenn" target="_blank" rel="noopener" aria-label="Telegram" onclick="return gtag_report_conversion(this.href,'tg');"><i class="fab fa-telegram-plane"></i></a></div>
-<nav class="footer-nav"><a href="index.html#services">One-page site (landing)</a><a href="index.html#services">Site of 3–7 pages</a><a href="index.html#services">Large site, 10+ pages</a><a href="index.html#services">Online store</a><a href="index.html#services">CRM system for your trade</a><a href="index.html#services">Design and analytics</a><a href="index.html#services">Fixing an existing site</a><a href="portfolio.html">Portfolio</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="../index.html">Русская версия</a></nav>
+<nav class="footer-nav"><a href="index.html#services">One-page site (landing)</a><a href="index.html#services">Site of 3–7 pages</a><a href="index.html#services">Large site, 10+ pages</a><a href="index.html#services">Online store</a><a href="index.html#services">CRM system for your trade</a><a href="index.html#services">Design and analytics</a><a href="index.html#services">Fixing an existing site</a><a href="portfolio.html">Portfolio</a><a href="reviews.html">Reviews</a><a href="about.html">About</a><a href="app.html">App</a><a href="../index.html">Русская версия</a></nav>
 <div class="footer-bot"><span>&copy; 2015–2026 Anuken</span><span>All of Kazakhstan</span></div>
 </div></footer>
 
@@ -160,5 +164,10 @@ function gtag_report_conversion(url,type){
 </div>
 <nav class="dock" id="dock" aria-label="Sections"><a href="index.html">Websites</a><a href="google-ads.html">Google Ads</a><a href="olx.html" class="active">OLX</a></nav>
 <script src="../assets/app.js" defer></script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+}
+</script>
 </body>
 </html>

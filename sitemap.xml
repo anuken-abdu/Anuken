@@ -27,4 +27,6 @@
 <url><loc>https://anuken.kz/en/portfolio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://anuken.kz/en/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://anuken.kz/en/reviews.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://anuken.kz/prilozhenie.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://anuken.kz/en/app.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
