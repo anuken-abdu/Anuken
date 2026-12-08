@@ -19,7 +19,7 @@ const only = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const list = only.length ? SITES.filter(s => only.includes(s.slug)) : SITES;
 
 async function shoot(page, site) {
-  await page.goto(site.url, { waitUntil: 'load', timeout: 45000 });
+  await page.goto(site.url, { waitUntil: 'load', timeout: 60000 });
   // прокручиваем до низа, чтобы подгрузились отложенные картинки и сработали появления
   await page.evaluate(async () => {
     await new Promise(res => {
@@ -35,12 +35,16 @@ async function shoot(page, site) {
   });
   await page.waitForTimeout(1500);
   try { await page.waitForLoadState('networkidle', { timeout: 8000 }); } catch (e) {}
-  const h = await page.evaluate(() => Math.max(
-    document.body.scrollHeight, document.documentElement.scrollHeight));
-  const clipH = Math.min(h, Math.round(TALL_MAX * WIDTH / CARD_W));
-  return page.screenshot({
-    clip: { x: 0, y: 0, width: WIDTH, height: clipH }, type: 'png'
-  });
+  return page.screenshot({ fullPage: true, type: 'png' });
+}
+
+async function tryShoot(page, site) {
+  try {
+    return await shoot(page, site);
+  } catch (e) {
+    await page.waitForTimeout(2000);
+    return await shoot(page, site);
+  }
 }
 
 (async () => {
@@ -59,12 +63,15 @@ async function shoot(page, site) {
   for (const site of list) {
     const page = await ctx.newPage();
     try {
-      const png = await shoot(page, site);
+      const png = await tryShoot(page, site);
       const img = sharp(png);
       const meta = await img.metadata();
 
-      // длинный снимок под прокрутку
-      await sharp(png).resize({ width: CARD_W })
+      // длинный снимок под прокрутку: верх страницы, но не длиннее предела
+      const tallH = Math.min(meta.height, Math.round(TALL_MAX * meta.width / CARD_W));
+      await sharp(png)
+        .extract({ left: 0, top: 0, width: meta.width, height: tallH })
+        .resize({ width: CARD_W })
         .webp({ quality: 76, effort: 6 })
         .toFile(path.join(OUT, site.slug + '-full.webp'));
 
