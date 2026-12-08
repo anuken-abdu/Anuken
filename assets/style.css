@@ -643,3 +643,39 @@ font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
 .cat-d{font-size:13px;line-height:1.6;color:var(--text2);max-width:720px;margin:0 0 20px}
 @media(min-width:768px){.cat-d{font-size:14px}}
 .sec.light .cat-d{color:var(--ink2)}
+
+/* ── карточка работы: пока без фотографии ── */
+.case-img.empty{animation:none;background:
+linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 46%,rgba(0,0,0,.14))}
+.case-img.empty::before{content:"";position:absolute;inset:0;
+background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:34px 34px}
+.sec.light .case-img.empty{background:
+linear-gradient(135deg,rgba(0,0,0,.05),rgba(0,0,0,.015) 46%,rgba(0,0,0,.08))}
+
+/* ── прокрутка страницы внутри карточки ── */
+.case-img.pan .shot{position:absolute;left:0;top:0;width:100%;z-index:1;opacity:0;
+will-change:transform;transition:opacity .35s ease,transform .5s cubic-bezier(.4,0,.2,1)}
+.case-img.pan .shot img{display:block;width:100%;height:auto;object-fit:fill;
+opacity:1;transform:none;transition:none}
+.case-card:hover .case-img.pan>picture img{transform:none}
+.case-img.pan.ready .shot{opacity:1}
+.case-img.pan::after{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;
+pointer-events:none;z-index:2;background:linear-gradient(to top,rgba(10,26,34,.5),transparent)}
+.sec.light .case-img.pan::after{background:linear-gradient(to top,rgba(0,0,0,.2),transparent)}
+.case-card:hover .case-img.pan.ready .shot,
+.case-img.pan.ready.play .shot{transform:translateY(var(--y,0px));
+transition-duration:var(--t,3s);transition-timing-function:linear}
+@media(prefers-reduced-motion:reduce){
+.case-card:hover .case-img.pan.ready .shot,
+.case-img.pan.ready.play .shot{transform:none}}
+
+/* ── макет сайта в анимации сборки ── */
+.bh-img .bh-shot{position:relative;height:84px;overflow:hidden;
+background:linear-gradient(135deg,#1d4256,#14303d)}
+.bh-img .bh-shot span{position:absolute;left:9px;display:block;background:rgba(255,255,255,.22)}
+.bh-img .bh-shot span:nth-child(1){top:14px;width:52%;height:7px}
+.bh-img .bh-shot span:nth-child(2){top:27px;width:38%;height:4px;background:rgba(255,255,255,.13)}
+.bh-img .bh-shot span:nth-child(3){top:43px;left:9px;right:9px;width:auto;height:26px;
+background:rgba(207,163,132,.22)}
+.bph-shot{height:38px;background:linear-gradient(135deg,#1d4256,#14303d)}

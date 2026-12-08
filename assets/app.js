@@ -39,6 +39,81 @@ function scanImages(root){
 }
 window.anukenScanImages=scanImages;
 
+/* ── 1a. Портфолио: прокрутка сайта внутри карточки ── */
+function panMeasure(box){
+  var shot=box.querySelector('.shot'), img=shot&&shot.querySelector('img');
+  if(!img)return;
+  var over=img.offsetHeight-box.offsetHeight;
+  if(over<6){box.classList.remove('ready');return}
+  shot.style.setProperty('--y',(-Math.round(over))+'px');
+  shot.style.setProperty('--t',Math.min(7,Math.max(2.2,over/200)).toFixed(1)+'s');
+  box.classList.add('ready');
+}
+function panLoad(box,then){
+  var st=box.getAttribute('data-pan-state');
+  if(st==='ok')return then&&then();
+  if(st)return;
+  box.setAttribute('data-pan-state','load');
+  var img=new Image();
+  img.alt=''; img.decoding='async';
+  img.addEventListener('load',function(){
+    var shot=document.createElement('div');
+    shot.className='shot'; shot.appendChild(img);
+    box.appendChild(shot);
+    box.setAttribute('data-pan-state','ok');
+    requestAnimationFrame(function(){panMeasure(box); then&&then()});
+  });
+  img.addEventListener('error',function(){box.setAttribute('data-pan-state','err')});
+  img.src=box.getAttribute('data-tall');
+}
+function panInit(root){
+  var boxes=(root||document).querySelectorAll('.case-img.pan[data-tall]:not([data-panned])');
+  if(!boxes.length)return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save=navigator.connection&&navigator.connection.saveData;
+  var touch=window.matchMedia('(hover: none)').matches;
+  var list=[];
+  [].forEach.call(boxes,function(box){
+    box.setAttribute('data-panned','1');
+    list.push(box);
+    if(reduce||save)return;
+    if(!touch){
+      var card=box.closest('.case-card')||box;
+      card.addEventListener('mouseenter',function(){panLoad(box)});
+      card.addEventListener('focusin',function(){panLoad(box)});
+    }
+  });
+  /* на телефоне листается тот ряд, что оказался в середине экрана */
+  if(touch&&!reduce&&!save&&'IntersectionObserver' in window){
+    var band=[],timer=null;
+    var play=function(box){
+      panLoad(box,function(){if(band.indexOf(box)>=0)box.classList.add('play')});
+      if(box.getAttribute('data-pan-state')==='ok')box.classList.add('play');
+    };
+    var sync=function(){
+      var go=band.slice(0,2);
+      list.forEach(function(b){if(go.indexOf(b)<0)b.classList.remove('play')});
+      go.forEach(play);
+    };
+    var io=new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        var i=band.indexOf(e.target);
+        if(e.isIntersecting){if(i<0)band.push(e.target)}
+        else{if(i>=0)band.splice(i,1);e.target.classList.remove('play')}
+      });
+      clearTimeout(timer); timer=setTimeout(sync,420);
+    },{rootMargin:'-44% 0px -44% 0px',threshold:0});
+    list.forEach(function(b){io.observe(b)});
+  }
+  var rt=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){list.forEach(function(b){
+      if(b.getAttribute('data-pan-state')==='ok')panMeasure(b)})},200);
+  });
+}
+window.anukenPan=panInit;
+
 /* ── 2. Фон первого экрана: одна картинка, один запрос ── */
 window.anukenHero=function(){
   var box=document.querySelector('.hero-bg img');
@@ -259,7 +334,7 @@ function boot(){
   window.addEventListener('resize',onScroll,{passive:true});
   onScroll();
   initBack();initMenu();initAudio();initDrops();initGreet();
-  window.buildWA();scanImages();window.initA();
+  window.buildWA();scanImages();panInit();window.initA();
   window.anukenInitLightbox();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
