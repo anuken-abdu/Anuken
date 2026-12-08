@@ -1,0 +1,58 @@
+name: Скриншоты портфолио
+
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Какие сайты снять (через пробел). Пусто — все"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "tools/sites.json"
+      - ".github/workflows/portfolio-shots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Установка
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install --no-save playwright sharp
+          npx playwright install --with-deps chromium
+
+      - name: Съёмка
+        run: node tools/shots.js ${{ github.event.inputs.slugs }}
+
+      - name: Вставка фотографий в карточки
+        run: python3 tools/apply.py
+
+      - name: Коммит
+        run: |
+          git config user.name "Anuken"
+          git config user.email "anuken@users.noreply.github.com"
+          git add images/portfolio tools/shots-report.json *.html en/*.html
+          if git diff --cached --quiet; then
+            echo "менять нечего"
+          else
+            git commit -m "Скриншоты портфолио сняты автоматически"
+            git push
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skrinshoty
+          path: images/portfolio/
+          retention-days: 14
