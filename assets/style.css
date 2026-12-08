@@ -632,3 +632,14 @@ font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
 
 /* скрытый элемент должен быть скрыт, даже если это кнопка */
 [hidden]{display:none!important}
+
+/* ── портфолио по направлениям ── */
+.cat-h{display:flex;align-items:center;gap:16px;margin:46px 0 10px}
+.cat-h:first-child{margin-top:0}
+.cat-h h3{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.2}
+@media(min-width:768px){.cat-h h3{font-size:21px}}
+.cat-h span{flex:1;height:1px;background:var(--border)}
+.sec.light .cat-h h3{color:var(--ink)}
+.cat-d{font-size:13px;line-height:1.6;color:var(--text2);max-width:720px;margin:0 0 20px}
+@media(min-width:768px){.cat-d{font-size:14px}}
+.sec.light .cat-d{color:var(--ink2)}
