@@ -241,8 +241,9 @@
  },
  {
   "slug": "50-evakuator04",
-  "url": "https://evakuator04-3cx8gezr5-anuken-s-projects.vercel.app/",
-  "name": "evakuator04.kz"
+  "url": "https://www.evakuator04.kz/",
+  "name": "evakuator04.kz",
+  "note": "сайт стоит за казахстанским сервером с проверкой на ботов, со стороны GitHub не открывается — снимать с прямого адреса Vercel"
  },
  {
   "slug": "51-johngaltaz",
