@@ -1,7 +1,7 @@
 {
- "ok": [],
- "bad": [
-  "50-evakuator04 — page.goto: net::ERR_TIMED_OUT at https://www.evakuator04.kz/"
+ "ok": [
+  "50-evakuator04"
  ],
- "date": "2026-12-08T22:01:53.583Z"
+ "bad": [],
+ "date": "2026-12-08T22:03:50.012Z"
 }
