@@ -114,6 +114,44 @@ function panInit(root){
 }
 window.anukenPan=panInit;
 
+/* ── 1b. Портфолио: фильтр по направлениям ── */
+function catFilter(){
+  var bar=document.querySelector('.cat-fl');
+  if(!bar||bar.dataset.on)return;
+  bar.dataset.on='1';
+  var groups=[].slice.call(document.querySelectorAll('.cat-group'));
+  var btns=[].slice.call(bar.querySelectorAll('button'));
+  function show(cat,scroll){
+    groups.forEach(function(g){
+      g.hidden = !(cat==='all' || g.getAttribute('data-cat')===cat);
+    });
+    btns.forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-cat')===cat);
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat')===cat?'true':'false');
+    });
+    if(window.anukenPan)window.anukenPan();
+    if(scroll){
+      var t=bar.getBoundingClientRect().top+window.pageYOffset-90;
+      window.scrollTo({top:t,behavior:'smooth'});
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var cat=b.getAttribute('data-cat');
+      show(cat,true);
+      var h = cat==='all' ? ' ' : '#'+cat;
+      history.replaceState(null,'',cat==='all'?location.pathname:h);
+    });
+  });
+  function fromHash(scroll){
+    var h=(location.hash||'').replace('#','');
+    show(h && btns.some(function(b){return b.getAttribute('data-cat')===h}) ? h : 'all', scroll);
+  }
+  window.addEventListener('hashchange',function(){fromHash(true)});
+  fromHash(false);
+}
+window.anukenCatFilter=catFilter;
+
 /* ── 2. Фон первого экрана: одна картинка, один запрос ── */
 window.anukenHero=function(){
   var box=document.querySelector('.hero-bg img');
@@ -334,7 +372,7 @@ function boot(){
   window.addEventListener('resize',onScroll,{passive:true});
   onScroll();
   initBack();initMenu();initAudio();initDrops();initGreet();
-  window.buildWA();scanImages();panInit();window.initA();
+  window.buildWA();scanImages();panInit();catFilter();window.initA();
   window.anukenInitLightbox();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);

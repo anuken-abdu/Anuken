@@ -125,6 +125,14 @@ border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 #out{display:none}
+.cta-wa{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--border);
+border-left:4px solid #1FA855;padding:17px 18px;margin-bottom:12px}
+@media(min-width:720px){.cta-wa{flex-direction:row;align-items:center;justify-content:space-between;gap:22px}}
+.cta-wa b{display:block;font-size:15px;color:#fff;font-weight:800;margin-bottom:4px;letter-spacing:-.01em}
+.cta-wa span{display:block;font-size:12.5px;color:var(--text2);line-height:1.55}
+.cta-wa .tbtn{white-space:nowrap;flex-shrink:0}
+#advice p{margin:0 0 9px}
+#advice p:last-child{margin-bottom:0}
 .verdict{padding:20px 18px;border-left:4px solid var(--accent);background:rgba(207,163,132,.09);margin-bottom:12px}
 .verdict.bad{border-color:#E8846B;background:rgba(232,132,107,.1)}
 .verdict.mid{border-color:#E8C46B;background:rgba(232,196,107,.09)}
@@ -194,6 +202,13 @@ padding:8px 6px;border-bottom:1px solid var(--border);font-weight:700}
 <div id="out">
   <div class="verdict" id="verdict"></div>
 
+  <div class="cta-wa">
+    <div><b id="ctaT">Разберу ваш сайт бесплатно</b>
+    <span id="ctaS">Отправьте отчёт — отвечу, что именно тормозит и сколько стоит починить</span></div>
+    <a class="tbtn tbtn-w" id="wa2" target="_blank" rel="noopener"
+       onclick="return gtag_report_conversion(this.href);"><i class="fab fa-whatsapp"></i> Отправить отчёт в WhatsApp</a>
+  </div>
+
   <div class="block">
     <div class="lbl">Оценка Google</div>
     <div class="score">
@@ -226,7 +241,8 @@ padding:8px 6px;border-bottom:1px solid var(--border);font-weight:700}
     <div class="lbl">Что делать дальше</div>
     <div id="advice" style="font-size:13.5px;line-height:1.7;color:var(--text)"></div>
     <div class="row" style="margin-top:16px">
-      <a class="tbtn tbtn-w" id="wa" target="_blank" rel="noopener">Прислать этот отчёт мне</a>
+      <a class="tbtn tbtn-w" id="wa" target="_blank" rel="noopener"
+         onclick="return gtag_report_conversion(this.href);"><i class="fab fa-whatsapp"></i> Прислать этот отчёт мне</a>
       <button class="tbtn tbtn-g" id="again">Проверить другой сайт</button>
     </div>
   </div>
@@ -402,12 +418,24 @@ function show(d,u){
   if(cls>0.1) tips.push('Задать картинкам размеры в коде, чтобы страница не прыгала во время загрузки.');
   if(total>3000000) tips.push('Убрать лишние подключённые шрифты и скрипты — на конструкторах их обычно десятки.');
   if(!tips.length) tips.push('Ничего срочного. Можно заняться содержимым сайта и рекламой.');
-  $('advice').innerHTML=tips.map(function(t){return '• '+t}).join('<br>');
+  $('advice').innerHTML=tips.map(function(t){return '<p>'+t+'</p>'}).join('');
 
+  var cause = imgBytes>600000 ? ' Больше всего весят фотографии.'
+            : total>3000000 ? ' Страница тянет много лишнего.'
+            : lcp>4000 ? ' Первый экран появляется слишком поздно.' : '';
   var msg='Здравствуйте! Проверил сайт '+u+' через ваш инструмент. Оценка '+score+
-          ' из 100, страница весит '+mb(total)+', главная картинка появляется через '+sec(lcp)+
-          '. Что можно сделать?';
-  $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+          ' из 100, страница весит '+mb(total)+', главная картинка появляется через '+sec(lcp)+'.'+
+          cause+' Что можно сделать?';
+  var href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  $('wa').href=href; $('wa2').href=href;
+
+  if(score>=90){
+    $('ctaT').textContent='Со скоростью всё в порядке';
+    $('ctaS').textContent='Если заявок всё равно мало, дело не в скорости — посмотрю, в чём именно';
+  }else{
+    $('ctaT').textContent='Разберу ваш сайт бесплатно';
+    $('ctaS').textContent='Отправьте отчёт — отвечу, что именно тормозит и сколько стоит починить';
+  }
 
   last=u;
   $('out').style.display='block';

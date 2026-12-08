@@ -679,3 +679,19 @@ background:linear-gradient(135deg,#1d4256,#14303d)}
 .bh-img .bh-shot span:nth-child(3){top:43px;left:9px;right:9px;width:auto;height:26px;
 background:rgba(207,163,132,.22)}
 .bph-shot{height:38px;background:linear-gradient(135deg,#1d4256,#14303d)}
+
+/* ── фильтр портфолио по направлениям ── */
+.cat-fl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+margin:0 0 30px;padding-bottom:2px}
+.cat-fl::-webkit-scrollbar{display:none}
+.cat-fl button{flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text2);
+background:transparent;border:1px solid var(--border);padding:9px 15px;cursor:pointer;
+transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
+.cat-fl button:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.cat-fl button.on{background:var(--accent);border-color:var(--accent);color:#101418}
+@media(min-width:1024px){.cat-fl{flex-wrap:wrap;overflow:visible}}
+.sec.light .cat-fl button{color:var(--ink2);border-color:rgba(0,0,0,.14)}
+.sec.light .cat-fl button:hover{color:var(--ink);border-color:rgba(0,0,0,.3)}
+.sec.light .cat-fl button.on{background:var(--accent3);border-color:var(--accent3);color:#fff}
+.cat-group[hidden]{display:none}
+.cat-group:first-of-type .cat-h{margin-top:0}
