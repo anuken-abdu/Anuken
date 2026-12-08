@@ -4,6 +4,10 @@ import json
 import os
 import re
 
+
+def key(u):
+    return re.sub(r"^https?://(www\.)?", "", u.strip()).rstrip("/")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "images", "portfolio")
 SITES = json.load(open(os.path.join(ROOT, "tools", "sites.json"), encoding="utf-8"))
@@ -22,7 +26,7 @@ def ready():
         a = os.path.join(IMG, s["slug"] + ".webp")
         b = os.path.join(IMG, s["slug"] + "-full.webp")
         if os.path.exists(a) and os.path.exists(b):
-            out[s["url"]] = s
+            out[key(s["url"])] = s
     return out
 
 
@@ -43,7 +47,7 @@ def main():
             nonlocal n
             block = m.group(0)
             url = m.group(1)
-            site = have.get(url)
+            site = have.get(key(url))
             if not site or 'class="case-img empty"' not in block:
                 return block
             tail = " — site by Anuken" if lang == "en" else " — сайт от Anuken"
