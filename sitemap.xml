@@ -1,32 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.anuken.kz/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/landing.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/multistranichnyj-sajt.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/mnogostranichnyj-sajt.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/internet-magazin.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/dizajn-i-analitika.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/dorabotka-sajta.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/google-ads-nastrojka.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/zashchita-ot-fejk-klikov.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/google-ads-analitika.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/google-ads-vedenie.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/olx-prodvizhenie.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/olx-oformlenie.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-<url><loc>https://www.anuken.kz/szhatie.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-<url><loc>https://www.anuken.kz/skorost.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-<url><loc>https://www.anuken.kz/index-kz.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-<url><loc>https://www.anuken.kz/uslugi/kak-podnyat-obyavlenie-na-olx.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/portfolio.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://anuken.kz/o-mne.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://anuken.kz/otzyvy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://anuken.kz/uslugi/crm-sistema.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://anuken.kz/en/index.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/en/google-ads.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/en/olx.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/en/portfolio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/en/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/en/reviews.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://anuken.kz/prilozhenie.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-<url><loc>https://anuken.kz/en/app.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anuken.kz/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://anuken.kz/google-ads.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://anuken.kz/olx.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://anuken.kz/portfolio.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/o-mne.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anuken.kz/otzyvy.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anuken.kz/prilozhenie.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anuken.kz/uslugi/landing.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/multistranichnyj-sajt.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/mnogostranichnyj-sajt.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/internet-magazin.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/crm-sistema.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/dizajn-i-analitika.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anuken.kz/uslugi/dorabotka-sajta.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anuken.kz/uslugi/google-ads-nastrojka.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/google-ads-vedenie.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/google-ads-analitika.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anuken.kz/uslugi/zashchita-ot-fejk-klikov.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/olx-prodvizhenie.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/olx-oformlenie.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anuken.kz/uslugi/kak-podnyat-obyavlenie-na-olx.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anuken.kz/szhatie.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anuken.kz/skorost.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anuken.kz/en/index.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anuken.kz/en/google-ads.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://anuken.kz/en/olx.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://anuken.kz/en/portfolio.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://anuken.kz/en/about.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://anuken.kz/en/reviews.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://anuken.kz/en/app.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>

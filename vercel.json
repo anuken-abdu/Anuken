@@ -1,9 +1,103 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/kp", "destination": "/kp.html" },
-    { "source": "/kp/", "destination": "/kp.html" },
-    { "source": "/app", "destination": "/prilozhenie.html" },
-    { "source": "/app/", "destination": "/prilozhenie.html" }
+    {
+      "source": "/kp",
+      "destination": "/kp.html"
+    },
+    {
+      "source": "/kp/",
+      "destination": "/kp.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/prilozhenie.html"
+    },
+    {
+      "source": "/app/",
+      "destination": "/prilozhenie.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/goroda/razrabotka-sajtov-(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/goroda/kontekstnaya-reklama-(.*)",
+      "destination": "/google-ads.html",
+      "permanent": true
+    },
+    {
+      "source": "/goroda/zakreplenie-olx-(.*)",
+      "destination": "/olx.html",
+      "permanent": true
+    },
+    {
+      "source": "/goroda/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/info/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/info.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/razrabotka-sajtov.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/kontekstnaya-reklama.html",
+      "destination": "/google-ads.html",
+      "permanent": true
+    },
+    {
+      "source": "/zakreplenie-olx.html",
+      "destination": "/olx.html",
+      "permanent": true
+    },
+    {
+      "source": "/ceny.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/voprosy.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/kontakty.html",
+      "destination": "/o-mne.html",
+      "permanent": true
+    },
+    {
+      "source": "/uslugi/sajt-pod-seo-i-geo.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/uslugi/sajt-pod-reklamu.html",
+      "destination": "/uslugi/landing.html",
+      "permanent": true
+    },
+    {
+      "source": "/uslugi/hosting-i-domen.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index-kz.html",
+      "destination": "/",
+      "permanent": true
+    }
   ]
 }
