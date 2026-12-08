@@ -695,3 +695,21 @@ transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
 .sec.light .cat-fl button.on{background:var(--accent3);border-color:var(--accent3);color:#fff}
 .cat-group[hidden]{display:none}
 .cat-group:first-of-type .cat-h{margin-top:0}
+
+/* ── разбор работы: снимок страницы целиком ── */
+.shot-full{display:block;position:relative;max-width:860px;margin:0 auto;border:1px solid var(--border);
+background:var(--bg2);overflow:hidden;max-height:620px}
+.shot-full img{display:block;width:100%;height:auto}
+.shot-full span{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;
+font-size:12.5px;font-weight:700;color:#fff;text-align:center;
+background:linear-gradient(to top,rgba(10,26,34,.92),transparent)}
+.shot-full img{transition:transform 6.5s linear}
+.shot-full:hover img{transform:translateY(calc(620px - 100%))}
+@media(hover:none){.shot-full:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.shot-full:hover img{transform:none}}
+.sec.light .shot-full{border-color:rgba(0,0,0,.12)}
+.case-more{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;
+color:var(--accent);border-bottom:1px solid rgba(207,163,132,.4);padding-bottom:1px}
+.case-more:hover{color:#fff;border-color:#fff}
+.sec.light .case-more{color:var(--accent3);border-color:rgba(181,134,94,.4)}
+.sec.light .case-more:hover{color:var(--ink);border-color:var(--ink)}
