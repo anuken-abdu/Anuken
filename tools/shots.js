@@ -33,6 +33,11 @@ async function shoot(page, site) {
       step();
     });
   });
+  const host = new URL(page.url()).hostname;
+  const ttl = await page.title();
+  if (/vercel\.com$/.test(host) || /Log in to Vercel|Authentication Required/i.test(ttl)) {
+    throw new Error('страница закрыта проверкой доступа: ' + ttl);
+  }
   await page.waitForTimeout(1500);
   try { await page.waitForLoadState('networkidle', { timeout: 8000 }); } catch (e) {}
   return page.screenshot({ fullPage: true, type: 'png' });
