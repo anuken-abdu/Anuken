@@ -2,7 +2,7 @@
    Страницы всегда берутся из сети: если интернет есть, человек видит свежую версию.
    Из памяти они достаются только когда сети нет.
    ВАЖНО: после каждого обновления сайта поменяйте номер версии строкой ниже. */
-var VERSION = 'anuken-v6';
+var VERSION = 'anuken-v7';
 var SHELL = VERSION + '-shell';
 var RUNTIME = VERSION + '-runtime';
 
@@ -47,6 +47,9 @@ function sameOrigin(url) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || !sameOrigin(req.url)) return;
+
+  /* звук и видео не трогаем: iPhone запрашивает их частями (Range), а ответ из памяти отдаётся целиком, и плеер не запускается */
+  if (req.headers.has('range') || req.destination === 'audio' || req.destination === 'video' || /\.(mp3|m4a|mp4|ogg|wav|webm)(\?|$)/i.test(req.url)) return;
 
   /* страницы: сначала сеть, из памяти только когда её нет */
   if (req.mode === 'navigate') {
