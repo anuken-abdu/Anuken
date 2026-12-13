@@ -1,0 +1,62 @@
+/* Страницы «Разбор работы» */
+.cs-facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);margin:22px 0 24px;max-width:760px}
+.cs-facts>div{padding:14px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cs-facts>div:nth-child(2n){border-right:0}
+.cs-facts>div:nth-last-child(-n+2){border-bottom:0}
+.cs-facts b{display:block;color:#fff;font-size:14px;font-weight:700;line-height:1.35}
+.cs-facts span{display:block;color:var(--text3);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:5px}
+@media(min-width:760px){.cs-facts{grid-template-columns:repeat(4,1fr)}.cs-facts>div{border-bottom:0}.cs-facts>div:nth-child(2n){border-right:1px solid var(--border)}.cs-facts>div:last-child{border-right:0}}
+
+.cs-head{margin-bottom:30px;max-width:780px}
+.cs-head .sec-label{justify-content:flex-start}
+.cs-head p{color:var(--slate);font-size:15px;line-height:1.75}
+.sec:not(.light) .cs-head p{color:var(--text2)}
+
+.cs-geo{display:grid;gap:26px;background:var(--bg);color:var(--text);padding:28px 22px;margin-bottom:22px}
+.cs-geo .cs-tag{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.cs-geo h3{color:#fff;font-size:clamp(21px,3.4vw,30px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:10px 0 12px}
+.cs-geo p{color:var(--text2);font-size:14.5px;line-height:1.8}
+.cs-geo ul{list-style:none;margin:0;padding:0;align-self:center}
+.cs-geo li{color:#fff;font-size:14.5px;line-height:1.55;padding:13px 0;border-top:1px solid var(--border)}
+.cs-geo li:last-child{border-bottom:1px solid var(--border)}
+.cs-geo li.top{color:var(--accent2);font-weight:700}
+@media(min-width:900px){.cs-geo{grid-template-columns:1fr 1fr;gap:56px;padding:46px 48px}}
+
+.cs-adv{display:grid;grid-template-columns:1fr;gap:12px}
+.cs-adv>div{background:#fff;border:1px solid var(--line2);border-top:2px solid var(--accent3);padding:20px 20px 18px}
+.cs-adv h4{color:var(--ink);font-size:16px;font-weight:800;line-height:1.3;margin-bottom:6px}
+.cs-adv p{color:var(--slate);font-size:14px;line-height:1.65}
+@media(min-width:560px){.cs-adv{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cs-adv{grid-template-columns:repeat(4,1fr);gap:16px}}
+
+.cs-split{display:grid;gap:18px}
+.cs-split>div{border:1px solid var(--border);background:var(--card);padding:26px 22px}
+.cs-split .cs-tag{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.cs-split h3{color:#fff;font-size:clamp(19px,2.6vw,24px);font-weight:800;line-height:1.25;margin:10px 0 12px}
+.cs-split p{color:var(--text2);font-size:14.5px;line-height:1.85}
+@media(min-width:860px){.cs-split{grid-template-columns:1fr 1fr;gap:22px}.cs-split>div{padding:36px 34px}}
+
+.cs-tour{display:grid;gap:28px;align-items:start}
+.cs-shot{display:block;border:1px solid var(--line2);background:#fff;max-height:560px;overflow:auto;-webkit-overflow-scrolling:touch}
+.cs-shot img{width:100%;height:auto;display:block}
+.cs-shot-cap{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--slate2);margin-top:10px}
+.cs-shot-cap a{color:var(--accent3);font-weight:700}
+.cs-list{border-top:1px solid var(--line2)}
+.cs-list>div{padding:16px 0;border-bottom:1px solid var(--line2)}
+.cs-list h4{color:var(--ink);font-size:15.5px;font-weight:800;margin-bottom:4px}
+.cs-list p{color:var(--slate);font-size:14px;line-height:1.65}
+.cs-list.cols{display:grid;gap:0 40px}
+@media(min-width:900px){
+ .cs-tour{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
+ .cs-tour .cs-side{position:sticky;top:90px}
+ .cs-shot{max-height:calc(100vh - 170px)}
+ .cs-list.cols{grid-template-columns:1fr 1fr}
+}
+
+.cs-why{display:grid;gap:14px}
+.cs-why>div{border:1px solid var(--border);background:var(--card);padding:24px 22px}
+.cs-why h3{color:#fff;font-size:18px;font-weight:800;line-height:1.3;margin-bottom:10px}
+.cs-why p{color:var(--text2);font-size:14.5px;line-height:1.8}
+@media(min-width:900px){.cs-why{grid-template-columns:repeat(3,1fr);gap:18px}.cs-why>div{padding:30px 28px}}
+.cs-more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.cs-more .btn{white-space:normal;text-align:center}
