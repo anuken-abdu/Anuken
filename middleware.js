@@ -7,6 +7,14 @@ export const config = {
 };
 
 export default function middleware(request, context) {
+  /* один адрес сайта: anuken.kz без www навсегда ведёт на www.anuken.kz */
+  const here = new URL(request.url);
+  if (here.hostname === 'anuken.kz') {
+    here.hostname = 'www.anuken.kz';
+    here.protocol = 'https:';
+    here.port = '';
+    return Response.redirect(here.toString(), 308);
+  }
   const ua = request.headers.get('user-agent') || '';
   if (BOTS.test(ua) && context && context.waitUntil) {
     const u = new URL(request.url);
