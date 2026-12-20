@@ -363,6 +363,92 @@ function initGreet(){
   au.addEventListener('ended',function(){ setIcon(false) });
 }
 
+/* ── ИИ-помощник: окно чата, ответы идут с x.anuken.kz/api/chat ── */
+function initChat(){
+  var bar=document.querySelector('.hotbar');
+  if(!bar||document.getElementById('aiBtn'))return;
+  var EN=(document.documentElement.lang||'').indexOf('en')===0;
+  var API='https://x.anuken.kz/api/chat';
+  var T=EN?{
+    btn:'AI assistant',title:'AI assistant Anuken',sub:'Ask about websites, Google Ads or OLX',
+    hi:'Hello! I am the Anuken AI assistant. Ask me about websites, Google Ads or OLX promotion. If it is easier, leave your phone number and I will pass it on.',
+    chips:['How much is a website?','How does Google Ads work?','OLX pinning prices'],
+    ph:'Your question',wait:'Typing',wa:'Write on WhatsApp',err:'Connection problem. Please write on WhatsApp.',send:'Send',close:'Close'
+  }:{
+    btn:'ИИ-помощник',title:'ИИ-помощник Anuken',sub:'Спросите про сайты, рекламу в Google или OLX',
+    hi:'Здравствуйте! Я ИИ-помощник Anuken. Спросите про сайт, рекламу в Google или закрепление на OLX. Если удобнее, оставьте номер телефона, и я передам его специалисту.',
+    chips:['Сколько стоит сайт?','Как работает реклама в Google?','Цены на закрепление OLX'],
+    ph:'Ваш вопрос',wait:'Печатает',wa:'Написать в WhatsApp',err:'Нет связи. Напишите, пожалуйста, в WhatsApp.',send:'Отправить',close:'Закрыть'
+  };
+  var SK='_aichat';
+  var st={sid:'',msgs:[]};
+  try{var sv=JSON.parse(sessionStorage.getItem(SK)||'null');if(sv&&sv.sid)st=sv}catch(e){}
+  if(!st.sid)st.sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  var save=function(){try{sessionStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+
+  var btn=document.createElement('button');
+  btn.className='hot hot-ai';btn.id='aiBtn';btn.type='button';
+  btn.setAttribute('aria-label',T.btn);
+  btn.innerHTML='<i class="fas fa-comments"></i>';
+  var tg=bar.querySelector('.hot-tg')||bar.querySelector('.hot-wa');
+  bar.insertBefore(btn,tg||null);
+
+  var box=document.createElement('div');
+  box.className='aichat';box.id='aiChat';box.setAttribute('role','dialog');box.setAttribute('aria-label',T.title);
+  box.innerHTML='<div class="aichat-head"><div><div class="aichat-title">'+T.title+'</div><div class="aichat-sub">'+T.sub+'</div></div>'+
+    '<button type="button" class="aichat-x" aria-label="'+T.close+'">&times;</button></div>'+
+    '<div class="aichat-log" aria-live="polite"></div>'+
+    '<div class="aichat-chips"></div>'+
+    '<form class="aichat-form"><textarea rows="1" maxlength="600" placeholder="'+T.ph+'"></textarea>'+
+    '<button type="submit" class="aichat-send" aria-label="'+T.send+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>'+
+    '<a class="aichat-wa" href="https://wa.me/'+(window.ANUKEN&&window.ANUKEN.wa||'77074534518')+'" target="_blank" rel="noopener">'+T.wa+'</a>';
+  document.body.appendChild(box);
+  var log=box.querySelector('.aichat-log'),chips=box.querySelector('.aichat-chips'),form=box.querySelector('form'),
+      ta=box.querySelector('textarea'),sendB=box.querySelector('.aichat-send'),busy=false;
+
+  var bubble=function(role,text,cls){
+    var d=document.createElement('div');d.className='aichat-m '+(role==='user'?'me':'ai')+(cls?' '+cls:'');
+    d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+  };
+  var render=function(){
+    log.innerHTML='';bubble('assistant',T.hi);
+    st.msgs.forEach(function(m){bubble(m.role,m.content)});
+    chips.innerHTML='';
+    if(!st.msgs.length)T.chips.forEach(function(c){
+      var b=document.createElement('button');b.type='button';b.className='aichat-chip';b.textContent=c;
+      b.addEventListener('click',function(){ask(c)});chips.appendChild(b);
+    });
+  };
+  var ask=function(text){
+    text=String(text||'').trim().slice(0,600);
+    if(!text||busy)return;
+    busy=true;sendB.disabled=true;chips.innerHTML='';
+    st.msgs.push({role:'user',content:text});save();bubble('user',text);
+    var w=bubble('assistant',T.wait,'wait');
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({sid:st.sid,page:location.pathname,messages:st.msgs.slice(-14)})})
+    .then(function(r){return r.json()})
+    .then(function(j){
+      var a=(j&&j.reply)||T.err;w.remove();
+      st.msgs.push({role:'assistant',content:a});save();bubble('assistant',a);
+    })
+    .catch(function(){w.remove();bubble('assistant',T.err)})
+    .then(function(){busy=false;sendB.disabled=false});
+  };
+  var open=function(){
+    if(!log.childNodes.length)render();
+    box.classList.add('open');document.body.classList.add('aichat-on');
+    setTimeout(function(){try{ta.focus({preventScroll:true})}catch(e){}},50);
+  };
+  var close=function(){box.classList.remove('open');document.body.classList.remove('aichat-on')};
+  btn.addEventListener('click',function(){box.classList.contains('open')?close():open()});
+  box.querySelector('.aichat-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  form.addEventListener('submit',function(e){e.preventDefault();var v=ta.value;ta.value='';ta.style.height='';ask(v)});
+  ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit'))}});
+  ta.addEventListener('input',function(){ta.style.height='';ta.style.height=Math.min(ta.scrollHeight,110)+'px'});
+}
+
 /* ── старт ── */
 function boot(){
   hdr=document.getElementById('hdr');
@@ -374,6 +460,7 @@ function boot(){
   initBack();initMenu();initAudio();initDrops();initGreet();
   window.buildWA();scanImages();panInit();catFilter();window.initA();
   window.anukenInitLightbox();
+  initChat();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
 else boot();
