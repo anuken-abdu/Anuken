@@ -363,6 +363,20 @@ function initGreet(){
   au.addEventListener('ended',function(){ setIcon(false) });
 }
 
+/* ── кнопка «Мои работы» рядом с меню на телефоне ── */
+function initWorksBtn(){
+  var mb=document.getElementById('menuBtn');
+  if(!mb||document.getElementById('hdrWorks'))return;
+  var src=document.querySelector('.hdr-nav a[href*="portfolio"]');
+  if(!src)return;
+  var EN=(document.documentElement.lang||'').indexOf('en')===0;
+  var a=document.createElement('a');
+  a.id='hdrWorks';a.className='hdr-works';a.href=src.getAttribute('href');
+  a.textContent=EN?'My work':'Мои работы';
+  if(/portfolio\.html$/.test(location.pathname))a.classList.add('on');
+  mb.parentNode.insertBefore(a,mb);
+}
+
 /* ── ИИ-помощник: окно чата, ответы идут с x.anuken.kz/api/chat ── */
 function initChat(){
   var bar=document.querySelector('.hotbar');
@@ -460,7 +474,7 @@ function boot(){
   initBack();initMenu();initAudio();initDrops();initGreet();
   window.buildWA();scanImages();panInit();catFilter();window.initA();
   window.anukenInitLightbox();
-  initChat();
+  initChat();initWorksBtn();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
 else boot();

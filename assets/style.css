@@ -741,3 +741,13 @@ body.aichat-on .hotbar{opacity:0;pointer-events:none}
 .aichat-send:disabled{opacity:.5}
 .aichat-wa{display:block;text-align:center;font-size:12.5px;font-weight:700;color:#25D366;padding:0 12px 12px}
 @media(min-width:768px){.aichat{right:20px}}
+
+/* ── телефон: короткие карточки услуг и кнопка «Мои работы» ── */
+@media(max-width:767px){
+.g2>article.card .card-list{display:none}
+.g2>article.card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.g2>article.card .card-link{margin-top:auto}
+}
+.hdr-works{display:flex;align-items:center;height:40px;padding:0 14px;border:1px solid var(--border);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.hdr-works.on{border-color:var(--accent);color:var(--accent)}
+@media(min-width:900px){.hdr-works{display:none}}
